@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <title>Precious Bikusa's Patient Beaver | ITIS3135 | Everything Pictures</title>
+ 
+  <link rel="stylesheet" href="styles/default.css">
+  <link rel="icon" type="image/png" href="images/patient_beaver.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"
+    rel="stylesheet"
+  >
+ 
+  <script
+    src="https://lint.page/kit/4d0fe3.js"
+    crossorigin="anonymous"
+  ></script>
+</head>
+ 
+<!--
+  HOW TO FINISH THIS PAGE
+  Images (all in images/, lowercase, no spaces):
+    Pexels: beaver-on-rocks-16591724@siegfried-poepperl_pexels  (5568x3712 -> resized 600x400)
+    Phone:  coffee-lid-next-to-hand@pbikusa                     (3294x4704 -> resized 600x857)
+-->
+ 
+<body>
+  <div data-include="components/header.html"></div>
+ 
+  <!--
+    Classes and divs on this page:
+    - The image-lab class on main lets the stylesheet remove the 260px limit
+      on figure images, so the inline CSS sizes below display exactly.
+    - Each div with the figure-row class groups related figures so they sit
+      side by side for comparison. A div is used because the group is only
+      for layout and has no meaning of its own (no span or id is used).
+  -->
+  <main class="image-lab">
+    <h2>Everything Pictures</h2>
+ 
+    <p>
+      This page is a lab for how pictures behave on the web. I use two
+      images: a high-resolution photo from Pexels and a photo I took myself of
+      a perfectly round coffee mug lid next to my hand. With each one I
+      compare file formats (JPG, GIF, greyscale, and black and white), show the
+      difference between shrinking an image with CSS and properly resizing it in
+      an image editor, and show what happens when an image is stretched out of
+      proportion or enlarged beyond its real size.
+    </p>
+ 
+    <!-- ===================== SECTION 1: PEXELS IMAGE ===================== -->
+    <section>
+      <h3>Demonstrating Image Manipulation with a Close-Up Nutria Photo from Pexels.com</h3>
+ 
+      <p>
+        I picked this photo because a beaver is the mascot of my Website. It was taken by
+        <a href="https://www.pexels.com/@lichtblick800/" target="_blank" rel="noopener">Siegfried Poepperl</a>,
+        a photographer from Germany with about 1,600 photos on Pexels, mostly close-ups of
+        flowers like dahlias and nature shots of birds and other wildlife. This one was taken with a Nikon D500. The image shows
+        a close-up of a nutria (a beaver look-alike) with its bright orange teeth, sitting on rocks. The original is a JPG file that is 5568 x 3712
+        pixels and 2.9 MB.
+        <a href="https://www.pexels.com/photo/beaver-on-rocks-16591724/" target="_blank" rel="noopener">View it on Pexels</a>.
+      </p>
+ 
+      <article>
+        <h4>Original Image</h4>
+        <p>
+          Click to open the image in its original JPG format, or in one of the
+          converted versions:
+        </p>
+        <p>
+          <a href="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels.jpg" target="_blank" rel="noopener">Original Image (JPG, 2.9 MB)</a> |
+          <a href="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels.gif" target="_blank" rel="noopener">Original Image as a GIF (12.4 MB)</a> |
+          <a href="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-greyscale.jpg" target="_blank" rel="noopener">Original Image in Greyscale (2.6 MB)</a> |
+          <a href="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-bw.png" target="_blank" rel="noopener">Original Image in Black and White (PNG, 1.9 MB)</a>
+        </p>
+      </article>
+ 
+      <article>
+        <h4>Downsizing Images with CSS</h4>
+        <!-- Full-size original file, shrunk only by inline CSS. Height is auto so proportions stay correct. -->
+        <figure>
+          <img
+            src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels.jpg"
+            alt="Close-up of a nutria with orange teeth sitting on rocks"
+            style="width: 600px; height: auto;"
+          >
+          <figcaption>
+            The full 2.9 MB, 5568x3712 original, shrunk to 600px wide with CSS. It
+            looks fine, but the browser still downloads every pixel, which is
+            why page validators flag images this large.
+          </figcaption>
+        </figure>
+      </article>
+ 
+      <article>
+        <h4>Proper Reduction of Image with Editor</h4>
+        <figure>
+          <img
+            src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg"
+            alt="Nutria photo resized to 600 by 400 pixels"
+            width="600"
+            height="400"
+            style="width: 600px; height: 400px;"
+          >
+          <figcaption>
+            Resized to 600x400 in an image editor. It looks the same as the CSS
+            version but is only 68 KB instead of 2.9 MB.
+          </figcaption>
+        </figure>
+      </article>
+ 
+      <article>
+        <h4>Improper Image Proportions with CSS</h4>
+        <!--
+          Starting from 600x400:
+          height 33% smaller: 400 x 0.67 = 268, then 268 x 0.67 = 180
+          width  33% smaller: 600 x 0.67 = 402, then 402 x 0.67 = 269
+        -->
+        <div class="figure-row">
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg" alt="Nutria photo squished vertically" style="width: 600px; height: 268px;">
+            <figcaption>600x268: width kept, height cut by 33%. Everything looks flattened.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg" alt="Nutria photo squished vertically even more" style="width: 600px; height: 180px;">
+            <figcaption>600x180: height cut another 33%. Badly flattened.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg" alt="Nutria photo squished horizontally" style="width: 402px; height: 400px;">
+            <figcaption>402x400: height kept, width cut by 33%. Everything looks too tall.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg" alt="Nutria photo squished horizontally even more" style="width: 269px; height: 400px;">
+            <figcaption>269x400: width cut another 33%. Badly stretched.</figcaption>
+          </figure>
+        </div>
+      </article>
+ 
+      <article>
+        <h4>Improper Enlarging with CSS</h4>
+        <!-- 600x400 at 25% = 150x100. Both are displayed at 600x400. -->
+        <div class="figure-row">
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-600x400.jpg" alt="Nutria photo at its real size" style="width: 600px; height: 400px;">
+            <figcaption>The 600x400 file at its real size. Sharp.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/beaver-on-rocks-16591724@siegfried-poepperl_pexels-150x100.jpg" alt="Nutria photo enlarged from 150 by 100 pixels" style="width: 600px; height: 400px;">
+            <figcaption>A 150x100 file (7 KB) blown up to 600x400 with CSS. Blurry, because the browser has to invent the missing pixels.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+ 
+    <hr>
+ 
+    <!-- ===================== SECTION 2: PHONE IMAGE ===================== -->
+    <section>
+      <h3>Demonstrating Image Proportions with a Round Coffee Mug Lid and My Hand</h3>
+ 
+      <p>
+        I took this photo with my iPhone 15 Plus. It shows my open hand lying on a wooden desk
+        next to the clear, round lid of a coffee mug. I chose a round object because a
+        perfect circle or square makes any stretching easy to spot, while a face
+        or hand has no single "correct" shape. The original is a JPG file that
+        is 3294 x 4704 pixels and 1.8 MB.
+      </p>
+ 
+      <article>
+        <h4>Original Image</h4>
+        <p>
+          Click to open the image in its original JPG format, or in one of the
+          converted versions:
+        </p>
+        <p>
+          <a href="images/coffee-lid-next-to-hand@pbikusa.jpg" target="_blank" rel="noopener">Original Image (JPG, 1.8 MB)</a> |
+          <a href="images/coffee-lid-next-to-hand@pbikusa.gif" target="_blank" rel="noopener">Original Image as a GIF (11.7 MB)</a> |
+          <a href="images/coffee-lid-next-to-hand@pbikusa-greyscale.jpg" target="_blank" rel="noopener">Original Image in Greyscale (2.0 MB)</a> |
+          <a href="images/coffee-lid-next-to-hand@pbikusa-bw.png" target="_blank" rel="noopener">Original Image in Black and White (PNG, 1.8 MB)</a>
+        </p>
+      </article>
+ 
+      <article>
+        <h4>Downsizing Images with CSS</h4>
+        <figure>
+          <img
+            src="images/coffee-lid-next-to-hand@pbikusa.jpg"
+            alt="My open hand on a wooden desk next to a round, clear coffee mug lid"
+            style="width: 450px; height: auto;"
+          >
+          <figcaption>
+            The full 1.8 MB, 3294x4704 phone photo, shrunk to 450px wide with CSS
+            (validators flag it as too large for the same reason). The
+            lid still looks perfectly round.
+          </figcaption>
+        </figure>
+      </article>
+ 
+      <article>
+        <h4>Proper Reduction of Image with Editor</h4>
+        <figure>
+          <img
+            src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg"
+            alt="Hand and coffee lid photo resized to 600 by 857 pixels"
+            width="600"
+            height="857"
+            style="width: 600px; height: 857px;"
+          >
+          <figcaption>
+            Resized to 600x857 in an image editor. Only 137 KB, and the
+            lid is still round.
+          </figcaption>
+        </figure>
+      </article>
+ 
+      <article>
+        <h4>Improper Image Proportions with CSS</h4>
+        <!--
+          Starting from 600x857 (original is 3294x4704, so 600 wide = 857 tall):
+          height 33% smaller: 857 x 0.67 = 574, then 574 x 0.67 = 385
+          width  33% smaller: 600 x 0.67 = 402, then 402 x 0.67 = 269
+        -->
+        <div class="figure-row">
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg" alt="Hand and coffee lid photo squished vertically" style="width: 600px; height: 574px;">
+            <figcaption>600x574: the lid is now an oval, wider than it is tall.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg" alt="Hand and coffee lid photo squished vertically even more" style="width: 600px; height: 385px;">
+            <figcaption>600x385: flattened even more.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg" alt="Hand and coffee lid photo squished horizontally" style="width: 402px; height: 857px;">
+            <figcaption>402x857: the lid is now taller than it is wide.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg" alt="Hand and coffee lid photo squished horizontally even more" style="width: 269px; height: 857px;">
+            <figcaption>269x857: stretched even thinner.</figcaption>
+          </figure>
+        </div>
+      </article>
+ 
+      <article>
+        <h4>Improper Enlarging with CSS</h4>
+        <!-- 600x857 at 25% = 150x214. Both are displayed at 600x857. -->
+        <div class="figure-row">
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-600x857.jpg" alt="Hand and coffee lid photo at its real size" style="width: 600px; height: 857px;">
+            <figcaption>The 600x857 file at its real size.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/coffee-lid-next-to-hand@pbikusa-150x214.jpg" alt="Hand and coffee lid photo enlarged from 150 by 214 pixels" style="width: 600px; height: 857px;">
+            <figcaption>A 150x214 file (9 KB) blown up to 600x857. Proportions are right, but the detail is gone.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+  </main>
+ 
+  <div data-include="components/footer.html"></div>
+ 
+  <script src="scripts/include.min.js"></script>
+  <script
+    src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+    defer
+  ></script>
+</body>
+</html>
