@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="drpat-title">
+  <title id="drpat-title">Dr. Pat Beaver in a white dental coat, holding a dental mirror and smiling</title>
+  <rect width="320" height="240" rx="18" fill="#cfeee6"/>
+  <!-- Tail peeking out -->
+  <ellipse cx="225" cy="200" rx="38" ry="16" fill="#5a3519" transform="rotate(-20 225 200)"/>
+  <path d="M200 205 L250 190 M205 212 L254 197" stroke="#7a4a2a" stroke-width="2"/>
+  <!-- Body in dental coat -->
+  <path d="M110 240 C110 175 125 150 160 150 C195 150 210 175 210 240 Z" fill="#fffaf2" stroke="#1f6f6b" stroke-width="4"/>
+  <path d="M160 152 L160 240" stroke="#1f6f6b" stroke-width="3"/>
+  <path d="M145 152 L160 178 L175 152" fill="none" stroke="#1f6f6b" stroke-width="3"/>
+  <!-- Name badge -->
+  <rect x="170" y="188" width="28" height="14" rx="3" fill="#f2c14e"/>
+  <!-- Arm holding a dental mirror -->
+  <path d="M118 190 Q92 175 88 140" fill="none" stroke="#fffaf2" stroke-width="16" stroke-linecap="round"/>
+  <path d="M118 190 Q92 175 88 140" fill="none" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round" stroke-dasharray="0"/>
+  <line x1="88" y1="138" x2="80" y2="95" stroke="#55696a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="78" cy="88" r="10" fill="#e9f7f3" stroke="#55696a" stroke-width="4"/>
+  <!-- Head -->
+  <circle cx="125" cy="62" r="11" fill="#7a4a2a"/>
+  <circle cx="195" cy="62" r="11" fill="#7a4a2a"/>
+  <ellipse cx="160" cy="98" rx="44" ry="42" fill="#8b5a35"/>
+  <ellipse cx="160" cy="116" rx="25" ry="19" fill="#d9b48c"/>
+  <!-- Glasses -->
+  <circle cx="143" cy="90" r="11" fill="#e9f7f3" stroke="#1f6f6b" stroke-width="3"/>
+  <circle cx="177" cy="90" r="11" fill="#e9f7f3" stroke="#1f6f6b" stroke-width="3"/>
+  <line x1="154" y1="90" x2="166" y2="90" stroke="#1f6f6b" stroke-width="3"/>
+  <circle cx="143" cy="91" r="4.5" fill="#2b1a10"/>
+  <circle cx="177" cy="91" r="4.5" fill="#2b1a10"/>
+  <!-- Nose, smile, teeth -->
+  <ellipse cx="160" cy="107" rx="7" ry="5" fill="#2b1a10"/>
+  <path d="M147 116 Q160 124 173 116" fill="none" stroke="#2b1a10" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="152" y="119" width="7.5" height="13" rx="2" fill="#fffaf2" stroke="#1f6f6b" stroke-width="1.5"/>
+  <rect x="160.5" y="119" width="7.5" height="13" rx="2" fill="#fffaf2" stroke="#1f6f6b" stroke-width="1.5"/>
+  <!-- Sparkle -->
+  <path d="M255 50 L260 62 L272 67 L260 72 L255 84 L250 72 L238 67 L250 62 Z" fill="#f2c14e"/>
+</svg>

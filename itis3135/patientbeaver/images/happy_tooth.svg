@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="tooth-title">
+  <title id="tooth-title">A cheerful cartoon tooth holding a toothbrush, surrounded by sparkles</title>
+  <!-- Soft mint background -->
+  <rect width="320" height="240" rx="18" fill="#cfeee6"/>
+  <!-- Tooth body -->
+  <path d="M110 60
+           C110 35 140 30 160 45
+           C180 30 210 35 210 60
+           C210 95 200 120 195 165
+           C192 190 178 192 172 168
+           C168 150 152 150 148 168
+           C142 192 128 190 125 165
+           C120 120 110 95 110 60 Z"
+        fill="#fffaf2" stroke="#1f6f6b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="142" cy="82" r="7" fill="#2b1a10"/>
+  <circle cx="178" cy="82" r="7" fill="#2b1a10"/>
+  <circle cx="144" cy="80" r="2.5" fill="#fffaf2"/>
+  <circle cx="180" cy="80" r="2.5" fill="#fffaf2"/>
+  <!-- Cheeks -->
+  <circle cx="130" cy="100" r="7" fill="#f3b8a5"/>
+  <circle cx="190" cy="100" r="7" fill="#f3b8a5"/>
+  <!-- Big smile -->
+  <path d="M143 104 Q160 122 177 104" fill="#8b5a35" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Arm and toothbrush -->
+  <path d="M207 110 Q228 104 238 88" fill="none" stroke="#1f6f6b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="228" y="30" width="12" height="70" rx="6" fill="#e08a4f" transform="rotate(18 234 65)"/>
+  <rect x="236" y="22" width="22" height="16" rx="3" fill="#7fd3c1" transform="rotate(18 247 30)"/>
+  <!-- Sparkles -->
+  <path d="M70 60 L75 72 L87 77 L75 82 L70 94 L65 82 L53 77 L65 72 Z" fill="#f2c14e"/>
+  <path d="M90 160 L93 168 L101 171 L93 174 L90 182 L87 174 L79 171 L87 168 Z" fill="#f2c14e"/>
+  <path d="M262 160 L266 170 L276 174 L266 178 L262 188 L258 178 L248 174 L258 170 Z" fill="#f2c14e"/>
+</svg>

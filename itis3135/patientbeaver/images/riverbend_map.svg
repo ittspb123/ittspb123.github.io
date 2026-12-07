@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="map-title">
+  <title id="map-title">A cartoon map of Riverbend Creek with the Patient Beaver Dental lodge marked by a pin</title>
+  <rect width="320" height="240" rx="18" fill="#e3f1d8"/>
+  <!-- River -->
+  <path d="M0 70 C70 50 90 130 160 120 C230 110 250 180 320 170 L320 205 C245 215 225 145 160 155 C95 165 70 85 0 105 Z" fill="#7fc6d6"/>
+  <!-- Dam -->
+  <path d="M232 150 L246 196" stroke="#7a4a2a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M225 155 L240 198" stroke="#8b5a35" stroke-width="6" stroke-linecap="round"/>
+  <!-- Road -->
+  <path d="M40 240 C60 190 120 200 140 60 L150 0" fill="none" stroke="#c9b99a" stroke-width="14"/>
+  <path d="M40 240 C60 190 120 200 140 60 L150 0" fill="none" stroke="#fffaf2" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Trees -->
+  <g fill="#4f8a5b">
+    <circle cx="40" cy="150" r="14"/><circle cx="62" cy="160" r="11"/>
+    <circle cx="260" cy="60" r="15"/><circle cx="285" cy="75" r="11"/>
+    <circle cx="210" cy="40" r="10"/>
+  </g>
+  <!-- Lodge -->
+  <path d="M180 92 L205 66 L230 92 Z" fill="#7a4a2a"/>
+  <rect x="186" y="92" width="38" height="26" fill="#d9b48c" stroke="#7a4a2a" stroke-width="3"/>
+  <rect x="200" y="102" width="10" height="16" fill="#7a4a2a"/>
+  <!-- Pin -->
+  <path d="M205 20 C192 20 186 30 186 38 C186 52 205 64 205 64 C205 64 224 52 224 38 C224 30 218 20 205 20 Z" fill="#c94f3c"/>
+  <circle cx="205" cy="37" r="7" fill="#fffaf2"/>
+</svg>

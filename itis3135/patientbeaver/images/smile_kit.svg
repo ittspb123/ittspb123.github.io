@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="kit-title">
+  <title id="kit-title">A dental care kit: toothbrush, toothpaste, floss, and a sparkling tooth</title>
+  <rect width="320" height="240" rx="18" fill="#cfeee6"/>
+  <!-- Toothbrush -->
+  <rect x="40" y="150" width="130" height="16" rx="8" fill="#e08a4f" transform="rotate(-25 105 158)"/>
+  <rect x="150" y="96" width="34" height="20" rx="4" fill="#7fd3c1" transform="rotate(-25 167 106)"/>
+  <path d="M152 92 l4 -10 M160 88 l4 -10 M168 85 l4 -10 M176 81 l4 -10" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round" transform="rotate(-2 165 85)"/>
+  <!-- Toothpaste tube -->
+  <path d="M200 70 L250 70 L262 180 L188 180 Z" fill="#fffaf2" stroke="#1f6f6b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="212" y="50" width="26" height="22" rx="4" fill="#1f6f6b"/>
+  <path d="M196 120 L254 120" stroke="#7fd3c1" stroke-width="12"/>
+  <!-- Floss container -->
+  <rect x="210" y="190" width="56" height="34" rx="10" fill="#f2c14e" stroke="#7a4a2a" stroke-width="3"/>
+  <path d="M266 200 Q290 180 284 150" fill="none" stroke="#55696a" stroke-width="2"/>
+  <!-- Small tooth -->
+  <path d="M60 50 C60 38 74 36 82 43 C90 36 104 38 104 50 C104 66 100 78 98 96 C97 106 90 106 88 96 C86 88 78 88 76 96 C74 106 67 106 66 96 C64 78 60 66 60 50 Z" fill="#fffaf2" stroke="#1f6f6b" stroke-width="4"/>
+  <path d="M118 40 L121 48 L129 51 L121 54 L118 62 L115 54 L107 51 L115 48 Z" fill="#f2c14e"/>
+  <path d="M40 92 L42 98 L48 100 L42 102 L40 108 L38 102 L32 100 L38 98 Z" fill="#f2c14e"/>
+</svg>
