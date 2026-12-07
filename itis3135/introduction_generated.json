@@ -1,0 +1,89 @@
+{
+  "firstName": "Precious",
+  "middleName": "",
+  "nickname": "",
+  "lastName": "Bikusa",
+  "acknowledgment": "I understand that this is a public document, and I won't put anything here I wouldn't want anyone to see.",
+  "acknowledgmentDate": "8/20/26",
+  "prettyNameDivider": "~",
+  "adjectives": "Patient",
+  "animal": "Beaver",
+  "img": "images/precious_bikusa.jpg",
+  "pictureAlt": "Precious Bikusa",
+  "caption": "Precious Bikusa, Patient Beaver",
+  "personalInfo": {
+    "statement": "Hi, my name is Precious Bikusa. I'm 22 years old and I transferred as a junior studying Computer Science with a concentration in cyber security at UNC Charlotte. Outside of class, I enjoy working out, reading, and cooking new recipes.",
+    "personalBackground": "I was born and raised in Charlotte, NC, and my parents immigrated to the United States from DR Congo.",
+    "professionalBackground": "I work as a hair braider in my Mom's salon.",
+    "academicBackground": "Computer Science, junior year, concentrating in Cyber Security.",
+    "primaryWorkComputer": "Lenovo ThinkPad T14 Gen 1 laptop, Windows 11 Pro 64-bit (Version 23H2).",
+    "primaryWorkLocation": "The campus library.",
+    "alternateComputerLocation": "Campus computers in the library, or my ThinkCentre desktop at home."
+  },
+  "courses": [
+    {
+      "department": "MATH",
+      "courseNumber": "1241",
+      "courseTitle": "Calculus I",
+      "reasonForTaking": "Required math credit."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "2600",
+      "courseTitle": "Computer Science Program, Identity, Career",
+      "reasonForTaking": "Required class."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "3160",
+      "courseTitle": "Database Design and Implementation",
+      "reasonForTaking": "Interested in learning more about databases."
+    },
+    {
+      "department": "ITIS",
+      "courseNumber": "3135",
+      "courseTitle": "Front-End Web Application Development",
+      "reasonForTaking": "Required class."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "2181",
+      "courseTitle": "Introduction to Computer Systems",
+      "reasonForTaking": "Required class."
+    }
+  ],
+  "quote": "Do the best you can until you know better. Then when you know better, do better.",
+  "quoteAuthor": "Maya Angelou",
+  "funnyItem": "",
+  "somethingToShare": "I'm the youngest of five siblings.",
+  "footerLinks": [
+    {
+      "label": "CLT Web",
+      "url": "https://webpages.charlotte.edu/pbikusa/"
+    },
+    {
+      "label": "GitHub.io",
+      "url": "https://ittspb123.github.io/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/ittspb123"
+    },
+    {
+      "label": "Course.io",
+      "url": "https://ittspb123.github.io/itis3135/"
+    },
+    {
+      "label": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/ittsprecious"
+    },
+    {
+      "label": "Codecademy",
+      "url": "https://www.codecademy.com/profiles/itsPreciousB"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pbikusa/"
+    }
+  ]
+}

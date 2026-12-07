@@ -35,6 +35,12 @@
     - The add-course and clear-button IDs connect those buttons to JavaScript.
     - The div with the intro-result ID is an empty container where JavaScript
       builds the finished introduction page after Submit. No span is used.
+    - The generate-html, generate-json, and generate-xml IDs connect those
+      buttons to JavaScript so each one can write its raw code.
+    - The div with the generated-output ID is an empty container at the
+      bottom of the page where JavaScript adds the text areas holding the
+      generated HTML, JSON, and XML. A div is used because it is only a
+      container.
   -->
  
   <main>
@@ -101,7 +107,7 @@
         <legend>About You</legend>
  
         <label for="statement">Personal statement (required)</label>
-        <textarea id="statement" name="statement" rows="4" placeholder="A few sentences introducing yourself" required>Hi, my name is Precious Bikusa. I'm 21 years old and I transferred as a junior studying Computer Science with a concentration in cyber security at UNC Charlotte. Outside of class, I enjoy working out, reading, and cooking new recipes.</textarea>
+        <textarea id="statement" name="statement" rows="4" placeholder="A few sentences introducing yourself" required>Hi, my name is Precious Bikusa. I'm 22 years old and I transferred as a junior studying Computer Science with a concentration in cyber security at UNC Charlotte. Outside of class, I enjoy working out, reading, and cooking new recipes.</textarea>
  
         <label for="personal-background">Personal background (required)</label>
         <textarea id="personal-background" name="personalBackground" rows="2" placeholder="Where you grew up, family, etc." required>I was born and raised in Charlotte, NC, and my parents immigrated to the United States from DR Congo.</textarea>
@@ -219,7 +225,17 @@
       <button type="submit">Submit</button>
       <button type="reset">Reset</button>
       <button type="button" id="clear-button">Clear</button>
+
+      <fieldset>
+        <legend>Generate Code</legend>
+
+        <button type="button" id="generate-html">Generate HTML</button>
+        <button type="button" id="generate-json">Generate JSON</button>
+        <button type="button" id="generate-xml">Generate XML</button>
+      </fieldset>
     </form>
+
+    <div id="generated-output"></div>
   </main>
  
   <div data-include="components/footer.html"></div>

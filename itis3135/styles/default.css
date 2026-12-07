@@ -307,6 +307,19 @@ main .button-link:hover {
   background: var(--river-deep);
 }
  
+/* Generated code text areas on the introduction form.
+   #generated-output is the container JavaScript fills with the
+   HTML, JSON, and XML code. Monospace keeps the indentation lined up,
+   and nowrap keeps each line of code on one line. */
+
+#generated-output textarea {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre;
+  overflow-x: auto;
+}
+
 /* Inventory table */
  
 .table-scroll {

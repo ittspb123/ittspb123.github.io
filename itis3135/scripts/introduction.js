@@ -14,6 +14,7 @@ const coursesBox = document.getElementById("courses");
 const resultBox = document.getElementById("intro-result");
 const addCourseButton = document.getElementById("add-course");
 const clearButton = document.getElementById("clear-button");
+const outputBox = document.getElementById("generated-output");
  
 // Saved once so Reset can bring back the original five courses
 const defaultCoursesHTML = coursesBox.innerHTML;
@@ -157,6 +158,19 @@ function updateFooterLinks(links) {
 }
  
 /* ---------- Reset and clear ---------- */
+
+// One generated-code section per format, so clicking a Generate button again
+// updates its text area instead of stacking copies
+const outputSections = {};
+
+// Removes every generated text area
+function clearOutputs() {
+  outputBox.innerHTML = "";
+  Object.keys(outputSections).forEach((format) => {
+    delete outputSections[format];
+  });
+}
+
  
 // Brings the form back to my original values, including the five courses
 function resetForm() {
@@ -172,6 +186,7 @@ function startOver() {
     nav.innerHTML = defaultFooterLinksHTML;
   }
   resetForm();
+  clearOutputs();
   formHeading.hidden = false;
   formElement.hidden = false;
   window.scrollTo(0, 0);
@@ -195,9 +210,9 @@ function makeBullet(label, text) {
   return li;
 }
  
-function buildIntroduction(data) {
-  resultBox.innerHTML = "";
- 
+// Builds the introduction elements (without the reset link).
+// Used by Submit to show the page and by Generate HTML to print the code.
+function makeIntroductionElements(data) {
   // Name line, e.g. Precious M. Bikusa ~ Patient Beaver
   const nameParts = [data.firstName];
   if (data.nickname) {
@@ -269,6 +284,12 @@ function buildIntroduction(data) {
     "~ " + data.quoteAuthor
   );
  
+  return [nameLine, figure, statement, list, quote];
+}
+
+function buildIntroduction(data) {
+  resultBox.innerHTML = "";
+
   // Reset link at the bottom so the visitor can start again
   const resetParagraph = document.createElement("p");
   const resetLink = document.createElement("a");
@@ -280,11 +301,182 @@ function buildIntroduction(data) {
   });
   resetParagraph.appendChild(resetLink);
  
-  resultBox.append(nameLine, figure, statement, list, quote, resetParagraph);
+  resultBox.append(...makeIntroductionElements(data), resetParagraph);
   updateFooterLinks(data.footerLinks);
 }
  
+/* ---------- Generate HTML, JSON, and XML code ---------- */
+
+// The picture path to show in code. An uploaded picture only has a temporary
+// browser address, so the code uses images/ plus its file name instead.
+function getPicturePathForCode() {
+  const pictureInput = document.getElementById("picture");
+  const uploaded = pictureInput.files && pictureInput.files[0];
+  return uploaded ? "images/" + uploaded.name : DEFAULT_IMAGE;
+}
+
+// The same data as gatherData, but with a picture path that makes sense in code
+function gatherDataForCode() {
+  const data = gatherData();
+  if (data.img.startsWith("blob:")) {
+    URL.revokeObjectURL(data.img);
+  }
+  data.img = getPicturePathForCode();
+  return data;
+}
+
+// Makes text safe to put between tags in HTML or XML
+function escapeMarkup(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+// Attribute values also need their double quotes escaped
+function escapeAttribute(text) {
+  return escapeMarkup(text).replace(/"/g, "&quot;");
+}
+
+/* --- HTML --- */
+
+const VOID_TAGS = ["br", "img"];
+const INLINE_TAGS = ["a", "br", "em", "strong"];
+
+function isInline(node) {
+  return node.nodeType === Node.TEXT_NODE ||
+    INLINE_TAGS.includes(node.nodeName.toLowerCase());
+}
+
+function attributesToHTML(element) {
+  return Array.from(element.attributes)
+    .map((attribute) => " " + attribute.name + "=\"" + escapeAttribute(attribute.value) + "\"")
+    .join("");
+}
+
+// Writes an element and everything inside it on a single line
+function inlineHTML(node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return escapeMarkup(node.textContent);
+  }
+  const tag = node.nodeName.toLowerCase();
+  const open = "<" + tag + attributesToHTML(node) + ">";
+  if (VOID_TAGS.includes(tag)) {
+    return open;
+  }
+  return open + Array.from(node.childNodes).map(inlineHTML).join("") + "</" + tag + ">";
+}
+
+// Writes an element as nicely indented HTML, one block element per line
+function elementToHTML(element, depth) {
+  const indent = "  ".repeat(depth);
+  const tag = element.nodeName.toLowerCase();
+  const children = Array.from(element.childNodes);
+
+  if (VOID_TAGS.includes(tag) || children.every(isInline)) {
+    return indent + inlineHTML(element).trim();
+  }
+
+  const lines = [indent + "<" + tag + attributesToHTML(element) + ">"];
+  children.forEach((child) => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      if (child.textContent.trim()) {
+        lines.push("  ".repeat(depth + 1) + inlineHTML(child).trim());
+      }
+    } else if (isInline(child)) {
+      lines.push("  ".repeat(depth + 1) + inlineHTML(child));
+    } else {
+      lines.push(elementToHTML(child, depth + 1));
+    }
+  });
+  lines.push(indent + "</" + tag + ">");
+  return lines.join("\n");
+}
+
+function generateHTML(data) {
+  const heading = document.createElement("h2");
+  heading.textContent = "Introduction";
+  const elements = [heading, ...makeIntroductionElements(data)];
+  return elements.map((element) => elementToHTML(element, 0)).join("\n\n");
+}
+
+/* --- JSON --- */
+
+function generateJSON(data) {
+  return JSON.stringify(data, null, 2);
+}
+
+/* --- XML --- */
+
+// Names for one item inside each list, e.g. <courses><course>...</course></courses>
+const XML_ITEM_NAMES = {
+  courses: "course",
+  footerLinks: "link"
+};
+
+function valueToXML(name, value, depth) {
+  const indent = "  ".repeat(depth);
+
+  if (Array.isArray(value)) {
+    const itemName = XML_ITEM_NAMES[name] || "item";
+    if (value.length === 0) {
+      return indent + "<" + name + "></" + name + ">";
+    }
+    const items = value.map((item) => valueToXML(itemName, item, depth + 1));
+    return indent + "<" + name + ">\n" + items.join("\n") + "\n" + indent + "</" + name + ">";
+  }
+
+  if (value !== null && typeof value === "object") {
+    const fields = Object.keys(value).map((key) => valueToXML(key, value[key], depth + 1));
+    return indent + "<" + name + ">\n" + fields.join("\n") + "\n" + indent + "</" + name + ">";
+  }
+
+  return indent + "<" + name + ">" + escapeMarkup(value) + "</" + name + ">";
+}
+
+function generateXML(data) {
+  return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + valueToXML("introduction", data, 0);
+}
+
+/* --- Show the code in a text area at the bottom of the page --- */
+
+function showOutput(format, code) {
+  let section = outputSections[format];
+
+  if (!section) {
+    section = document.createElement("section");
+    const heading = document.createElement("h3");
+    heading.textContent = "Generated " + format;
+    const textArea = document.createElement("textarea");
+    textArea.readOnly = true;
+    textArea.spellcheck = false;
+    textArea.setAttribute("aria-label", "Generated " + format + " code");
+    section.append(heading, textArea);
+    outputSections[format] = section;
+  }
+
+  const textArea = section.querySelector("textarea");
+  textArea.value = code;
+  textArea.rows = Math.min(code.split("\n").length + 1, 30);
+
+  // Appending again moves this section to the very bottom
+  outputBox.appendChild(section);
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 /* ---------- Event listeners ---------- */
+
+document.getElementById("generate-html").addEventListener("click", () => {
+  showOutput("HTML", generateHTML(gatherDataForCode()));
+});
+
+document.getElementById("generate-json").addEventListener("click", () => {
+  showOutput("JSON", generateJSON(gatherDataForCode()));
+});
+
+document.getElementById("generate-xml").addEventListener("click", () => {
+  showOutput("XML", generateXML(gatherDataForCode()));
+});
  
 formElement.addEventListener("submit", (event) => {
   event.preventDefault(); // prevents page refresh / default behavior
@@ -305,4 +497,3 @@ formElement.addEventListener("reset", () => {
 });
  
 clearButton.addEventListener("click", clearForm);
- 
