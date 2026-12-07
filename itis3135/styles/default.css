@@ -359,6 +359,106 @@ main section {
   scroll-margin-top: 1rem;
 }
  
+/* Class Yearbook page (yearbook.html) */
+
+/* The yearbook class widens main on this page only, so the classmate
+   cards can sit side by side instead of in one narrow column. */
+main.yearbook {
+  max-width: 72rem;
+}
+
+/* The yearbook-controls class puts the search box and sort menu side by
+   side, wrapping onto two lines on narrow screens. */
+.yearbook-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: "Outfit", sans-serif;
+}
+
+.yearbook-controls label {
+  flex: 1 1 16rem;
+}
+
+#yearbook-status {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* #spotlight-card keeps the featured card from stretching across the page */
+#spotlight-card {
+  max-width: 24rem;
+}
+
+/* #yearbook-grid lays the cards out in as many columns as fit */
+#yearbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+/* Each classmate card, styled like a yearbook photo page */
+.classmate-card {
+  background: #fffdf7;
+  border: 2px solid var(--sand-warm);
+  border-top: 5px solid var(--clay);
+  border-radius: 0.3rem;
+  padding: 1rem 1.1rem 0.5rem;
+  text-align: center;
+}
+
+.classmate-card figure {
+  margin: 0.25rem auto 0.75rem;
+}
+
+.classmate-card figure img {
+  max-width: 180px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.classmate-card h4 {
+  margin: 0.25rem 0;
+  font-size: 1.15rem;
+}
+
+.classmate-card blockquote {
+  margin: 0.9rem 0;
+  font-size: 0.95rem;
+}
+
+.classmate-card p {
+  margin: 0.35rem 0;
+}
+
+/* The initials class is the stand-in circle for classmates without a photo */
+.initials {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid var(--sand-warm);
+  background: var(--river);
+  color: var(--sand);
+  font-family: "Outfit", sans-serif;
+  font-size: 3.5rem;
+  line-height: 172px;
+}
+
+/* The mascot class is the "~ Patient Beaver" line under each name */
+.mascot {
+  font-family: "Outfit", sans-serif;
+  color: var(--clay);
+  font-weight: 600;
+}
+
+/* The added class is the small "Added Dec 7, 2026" line */
+.added {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* Small screens */
  
 @media (max-width: 480px) {

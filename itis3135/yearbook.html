@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Precious Bikusa's Patient Beaver | ITIS3135 | Class Yearbook</title>
+
+  <link rel="stylesheet" href="styles/default.css">
+  <link rel="icon" type="image/png" href="images/patient_beaver.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <div data-include="components/header.html"></div>
+
+  <!--
+    IDs, classes, and divs on this page:
+    - The yearbook class on main makes this page wider than the normal
+      text column so the classmate cards can sit side by side.
+    - The spotlight ID marks the section JavaScript fills with one featured
+      classmate (the newest arrival, or a random pick).
+    - The spotlight-heading ID lets JavaScript change that section's heading.
+    - The spotlight-card ID is an empty container for the featured card.
+      A div is used because it is only a container.
+    - The random-button ID connects the "Meet someone new" button to JavaScript.
+    - The yearbook-controls class lays the search box and sort menu side by side.
+      A div is used because it only groups the two labels for layout.
+    - The yearbook-search and yearbook-sort IDs connect those inputs to their
+      labels and to JavaScript.
+    - The yearbook-status ID is where JavaScript writes the loading message,
+      the number of classmates shown, or an error message.
+    - The yearbook-grid ID is an empty container JavaScript fills with one
+      card per classmate. A div is used because it is only a container.
+    - JavaScript gives each card the classmate-card class, the photo-free
+      placeholder the initials class, the mascot line the mascot class, and
+      the "added" date line the added class, so the stylesheet can style them.
+  -->
+
+  <main class="yearbook">
+    <h2>Class Yearbook</h2>
+
+    <p>
+      Meet the ITIS3135 class! Every card on this page is pulled live from the
+      class introductions server, so it always shows each classmate's latest
+      introduction form: their photo, name, mascot, and favorite quote.
+    </p>
+
+    <section id="spotlight" aria-labelledby="spotlight-heading">
+      <h3 id="spotlight-heading">Newest Arrival</h3>
+      <div id="spotlight-card"></div>
+      <button type="button" id="random-button">Meet Someone New</button>
+    </section>
+
+    <section aria-labelledby="everyone-heading">
+      <h3 id="everyone-heading">Everyone in the Class</h3>
+
+      <div class="yearbook-controls">
+        <label for="yearbook-search">
+          Search names, mascots, or quotes
+          <input id="yearbook-search" type="search" placeholder="e.g. Beaver">
+        </label>
+
+        <label for="yearbook-sort">
+          Sort by
+          <select id="yearbook-sort">
+            <option value="last">Last name (A&ndash;Z)</option>
+            <option value="first">First name (A&ndash;Z)</option>
+            <option value="mascot">Mascot animal (A&ndash;Z)</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="yearbook-status" aria-live="polite">Loading the class&hellip;</p>
+
+      <div id="yearbook-grid"></div>
+    </section>
+  </main>
+
+  <div data-include="components/footer.html"></div>
+
+  <script src="scripts/include.min.js"></script>
+  <script src="scripts/yearbook.js"></script>
+  <script
+    src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+    defer
+  ></script>
+</body>
+</html>
