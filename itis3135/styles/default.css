@@ -438,24 +438,20 @@ main section {
   max-width: 24rem;
 }
 
-/* #yearbook-grid lays the cards out in as many columns as fit.
-   Flexbox with wrapping is used here because the validator could not
-   read the repeat(auto-fill, ...) grid syntax. */
-#yearbook-grid {
+/* The yearbook-grid class lays the classmate cards out side by side,
+   wrapping onto new rows so as many fit as the screen allows */
+.yearbook-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.25rem;
 }
-
-/* Each card grows to fill its row, between 15rem and 22rem wide */
-#yearbook-grid .classmate-card {
+ 
+/* Each classmate card, styled like a yearbook photo page.
+   In the grid, each card grows to fill its row, 15rem to 22rem wide. */
+.classmate-card {
   flex: 1 1 15rem;
   max-width: 22rem;
-}
-
-/* Each classmate card, styled like a yearbook photo page */
-.classmate-card {
   background: #fffdf7;
   border: 2px solid var(--sand-warm);
   border-top: 5px solid var(--clay);
