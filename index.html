@@ -54,6 +54,11 @@
       padding-top: 1.75rem;
       padding-bottom: 1.75rem;
       border-bottom: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
     }
 
     h1 {
@@ -71,6 +76,30 @@
       margin: 0;
     }
 
+    /* The course-link class turns the one link to my ITIS3135 site
+       into a button in the header */
+    .course-link,
+    .course-link:visited {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      /* white text so the button label stands out on the dark orange background */
+      color: #FFFFFF;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.15s;
+    }
+
+    .course-link:hover,
+    .course-link:focus {
+      background: var(--accent-darker);
+      /* white text so the button label stays readable on the darker hover color */
+      color: #FFFFFF;
+    }
+
     /* Main: photo on the left, text on the right */
     main {
       max-width: 64rem;
@@ -78,30 +107,30 @@
       padding: 3rem 1.5rem;
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
-      grid-template-areas:
-        "photo heading"
-        "photo text";
       grid-template-rows: auto 1fr;
       column-gap: 3rem;
       align-items: start;
     }
 
-    /* The page heading comes first in main, but sits above the text
-       in the right-hand column next to the photo */
-    main h2 {
-      grid-area: heading;
-    }
-
+    /* The photo fills the left column, down both rows */
     main figure {
-      grid-area: photo;
+      grid-column: 1;
+      grid-row-start: 1;
+      grid-row-end: 3;
     }
 
-    /* The div inside main holds the text column (see the comment in main) */
+    /* The div inside main holds the text column (see the comment in main),
+       under the heading in the right-hand column */
     main div {
-      grid-area: text;
+      grid-column: 2;
+      grid-row: 2;
     }
 
+    /* The page heading comes first in main, but sits at the top of
+       the right-hand column, next to the photo */
     h2 {
+      grid-column: 2;
+      grid-row: 1;
       font-family: 'Fraunces', serif;
       font-weight: 600;
       font-size: 2rem;
@@ -198,19 +227,16 @@
 
     /* Tablets and phones: photo goes on top of the text */
     @media (max-width: 720px) {
+      /* One column: the grid is turned off so the heading, photo and
+         text simply stack in the order they appear in the HTML */
       main {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-          "heading"
-          "photo"
-          "text";
-        row-gap: 1.5rem;
+        display: block;
         padding: 2rem 1rem;
       }
 
       figure {
         max-width: 280px;
-        margin: 0 auto;
+        margin: 1.5rem auto;
       }
     }
 
@@ -229,8 +255,16 @@
 
 <body>
   <header>
-    <h1>Precious Bikusa</h1>
-    <p><em>Learning, creating, and growing.</em></p>
+    <!-- This div keeps the name and tagline together on the left,
+         so the course button can sit on the right -->
+    <div>
+      <h1>Precious Bikusa</h1>
+      <p><em>Learning, creating, and growing.</em></p>
+    </div>
+
+    <!-- The course-link class styles this link as a button; it is the
+         only link from this page to my ITIS3135 course site -->
+    <a class="course-link" href="itis3135/">Visit my ITIS3135 site &rarr;</a>
   </header>
 
   <main>
@@ -251,8 +285,8 @@
     <div>
       <p>
         Hi, welcome to my personal page. I'm currently taking
-        <a href="itis3135/">ITIS3135</a>, that's where you'll find
-        the coursework for this semester.
+        ITIS3135, that's where you'll find the coursework for this
+        semester.
       </p>
 
       <h3>Outside of Class I Like To</h3>
