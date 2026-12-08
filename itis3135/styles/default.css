@@ -7,6 +7,8 @@
   --muted: #55666c;
   --clay: #c97b3c;
   --clay-light: #eba972;
+  --clay-dark: #a85f22;
+  --river-line: #2e5a66;
   --link: #8a4b14;
   --link-hover: #62350e;
 }
@@ -26,70 +28,91 @@ body {
   line-height: 1.65;
 }
  
-/* Shared header */
+/* Shared header: beaver on the left, title and tagline beside it */
  
 header {
   background: var(--river);
   color: var(--sand);
-  padding: 2rem 1.5rem 1.25rem;
-  text-align: center;
+  padding: 1.25rem 1.5rem 1rem;
   border-bottom: 5px solid var(--clay);
+}
+ 
+/* The brand class holds the beaver and the brand-text block side by side */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
  
 header img {
   display: block;
-  margin: 0 auto;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
 }
  
 h1 {
   font-family: "Outfit", sans-serif;
   font-weight: 600;
-  font-size: clamp(1.35rem, 4vw, 2.1rem);
-  margin: 0.5rem 0 0.35rem;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  line-height: 1.2;
+  margin: 0 0 0.15rem;
   color: var(--sand);
 }
  
 header p {
-  margin: 0 auto;
+  margin: 0;
   color: var(--sand-warm);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
  
-/* Primary navigation */
+/* Header navigation: shared link style with an orange highlight on hover */
  
 nav {
   font-family: "Outfit", sans-serif;
-  margin-top: 1rem;
+}
+ 
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.15rem;
 }
  
 header nav a,
 header nav a:visited {
   color: var(--sand);
-  margin: 0 0.15rem;
+  text-decoration: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
 }
  
 header nav a:hover,
 header nav a:focus {
-  color: var(--clay-light);
+  background: var(--clay-dark);
+  color: #ffffff;
 }
  
-/* Secondary navigation */
+/* Primary navigation: one row under a thin divider line */
  
-header .secondary-nav {
+header .primary-nav {
+  font-size: 1rem;
   margin-top: 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--sand-warm);
+  border-top: 1px solid var(--river-line);
+}
+ 
+/* Secondary navigation: smaller links, centered under the main row */
+ 
+header .secondary-nav {
+  justify-content: center;
+  margin-top: 0.5rem;
   font-size: 0.85rem;
 }
  
 header .secondary-nav a,
 header .secondary-nav a:visited {
   color: var(--sand-warm);
-}
- 
-header .secondary-nav a:hover,
-header .secondary-nav a:focus {
-  color: var(--clay-light);
 }
  
 /* Main content */
@@ -178,7 +201,7 @@ main a:focus {
   color: var(--link-hover);
 }
  
-/* Shared footer */
+/* Shared footer: orange line on top to match the header */
  
 footer {
   background: var(--river-deep);
@@ -186,8 +209,9 @@ footer {
   font-family: "Outfit", sans-serif;
   font-size: 0.9rem;
   text-align: center;
-  padding: 1.75rem 1.5rem 2rem;
+  padding: 1.5rem 1.5rem 1.75rem;
   margin-top: 2.5rem;
+  border-top: 5px solid var(--clay);
 }
  
 footer a,
@@ -198,6 +222,28 @@ footer a:visited {
 footer a:hover,
 footer a:focus {
   color: var(--clay-light);
+}
+ 
+/* The footer-nav class lines up the profile links without "|" separators */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.35rem;
+}
+ 
+.footer-nav a,
+.footer-nav a:visited {
+  text-decoration: none;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+}
+ 
+.footer-nav a:hover,
+.footer-nav a:focus {
+  background: var(--clay-dark);
+  color: #ffffff;
 }
  
 footer p {
@@ -466,8 +512,9 @@ main.yearbook {
     padding: 1.75rem 1.15rem 1rem;
   }
  
-  nav {
-    line-height: 2.1;
+  header img {
+    width: 56px;
+    height: 56px;
   }
  
   footer {
