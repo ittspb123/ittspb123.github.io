@@ -153,6 +153,7 @@ function makeCard(person) {
   card.className = "classmate-card";
 
   const name = document.createElement("h4");
+  name.className = "classmate-name";
   name.textContent = fullName(person);
 
   card.append(makePhoto(person), name);
@@ -288,8 +289,10 @@ async function loadYearbook() {
     randomButton.disabled = false;
   } catch (error) {
     // Shown on the page instead of the console, so the console stays clean
-    statusLine.textContent = "Sorry, the class introductions could not be loaded right now. " +
-      "Please refresh the page to try again.";
+    // error.message names the cause (e.g. "Failed to fetch"), which helps
+    // tell a blocked request apart from a server problem
+    statusLine.textContent = "Sorry, the class introductions could not be loaded right now (" +
+      error.message + "). Please refresh the page to try again.";
     spotlightCard.textContent = "";
   }
 }

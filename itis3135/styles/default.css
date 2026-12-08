@@ -90,6 +90,7 @@ header nav a:visited {
 header nav a:hover,
 header nav a:focus {
   background: var(--clay-dark);
+  /* white text so the link stays readable on the dark orange highlight */
   color: #ffffff;
 }
  
@@ -243,6 +244,7 @@ footer a:focus {
 .footer-nav a:hover,
 .footer-nav a:focus {
   background: var(--clay-dark);
+  /* white text so the link stays readable on the dark orange highlight */
   color: #ffffff;
 }
  
@@ -409,7 +411,7 @@ main section {
 
 /* The yearbook class widens main on this page only, so the classmate
    cards can sit side by side instead of in one narrow column. */
-main.yearbook {
+.yearbook {
   max-width: 72rem;
 }
 
@@ -436,11 +438,20 @@ main.yearbook {
   max-width: 24rem;
 }
 
-/* #yearbook-grid lays the cards out in as many columns as fit */
+/* #yearbook-grid lays the cards out in as many columns as fit.
+   Flexbox with wrapping is used here because the validator could not
+   read the repeat(auto-fill, ...) grid syntax. */
 #yearbook-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.25rem;
+}
+
+/* Each card grows to fill its row, between 15rem and 22rem wide */
+#yearbook-grid .classmate-card {
+  flex: 1 1 15rem;
+  max-width: 22rem;
 }
 
 /* Each classmate card, styled like a yearbook photo page */
@@ -464,7 +475,8 @@ main.yearbook {
   border-radius: 50%;
 }
 
-.classmate-card h4 {
+/* The classmate-name class is the name heading on each card */
+.classmate-name {
   margin: 0.25rem 0;
   font-size: 1.15rem;
 }
